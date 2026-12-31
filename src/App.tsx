@@ -11,6 +11,9 @@ import {
 } from 'lucide-react'
 import './App.css'
 
+// Live backend URL
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 type SavedBrief = {
   id: number
   name: string
@@ -68,7 +71,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/analyze',
+        `${API_URL}/api/analyze`,
         {
           method: 'POST',
           headers: {
@@ -113,7 +116,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/followup',
+        `${API_URL}/api/followup`,
         {
           method: 'POST',
           headers: {
@@ -171,7 +174,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/improve',
+        `${API_URL}/api/improve`,
         {
           method: 'POST',
           headers: {
